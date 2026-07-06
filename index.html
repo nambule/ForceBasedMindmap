@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ForceBoard</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace" aria-label="Tableau d'idees">
+        <canvas id="graphCanvas" aria-label="Carte d'idees interactive"></canvas>
+
+        <div class="topbar">
+          <div>
+            <h1>ForceBoard</h1>
+            <p>Idees reliees, organisees par attraction.</p>
+          </div>
+          <div class="metrics" aria-live="polite">
+            <span><strong id="nodeCount">0</strong> idees</span>
+            <span><strong id="linkCount">0</strong> liens</span>
+          </div>
+        </div>
+
+        <div class="canvas-tools" role="toolbar" aria-label="Outils du tableau">
+          <button id="linkModeBtn" type="button" title="Lier des idees depuis le canvas" aria-label="Lier des idees depuis le canvas">↔</button>
+          <button id="fitViewBtn" type="button" title="Recentrer la carte" aria-label="Recentrer la carte">⌖</button>
+          <button id="togglePhysicsBtn" type="button" title="Mettre en pause ou relancer le mouvement" aria-label="Mettre en pause ou relancer le mouvement">⏸</button>
+          <button id="clearBtn" type="button" title="Effacer le tableau" aria-label="Effacer le tableau">⌫</button>
+        </div>
+
+        <div id="canvasHint" class="canvas-hint" aria-live="polite"></div>
+      </section>
+
+      <aside class="side-panel" aria-label="Commandes">
+        <form id="ideaForm" class="panel-section">
+          <label for="ideaInput">Nouvelle idee</label>
+          <div class="input-row">
+            <input id="ideaInput" name="idea" type="text" maxlength="80" autocomplete="off" placeholder="Ex: lancement produit">
+            <button type="submit">Ajouter</button>
+          </div>
+        </form>
+
+        <form id="linkForm" class="panel-section">
+          <label>Relier deux idees</label>
+          <div class="select-grid">
+            <select id="sourceSelect" aria-label="Idee de depart"></select>
+            <select id="targetSelect" aria-label="Idee d'arrivee"></select>
+          </div>
+          <button type="submit" class="wide">Lier</button>
+        </form>
+
+        <section class="panel-section">
+          <label for="searchInput">Explorer</label>
+          <input id="searchInput" type="search" autocomplete="off" placeholder="Filtrer les idees">
+        </section>
+
+        <section class="panel-section details" id="detailsPanel">
+          <div class="empty-state">
+            Selectionnez une idee pour modifier son titre, la fixer ou supprimer ses liens.
+          </div>
+        </section>
+
+        <section class="panel-section idea-list-wrap">
+          <div class="section-head">
+            <label>Idees</label>
+            <button id="seedBtn" type="button">Demo</button>
+          </div>
+          <div id="ideaList" class="idea-list"></div>
+        </section>
+      </aside>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
